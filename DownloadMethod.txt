@@ -1,0 +1,37 @@
+/*
+        $ids = $request->input('document_ids', []);
+
+        if (empty($ids)) {
+            return response()->json([
+                'error' => 'No documents selected for download.',
+            ], 400);
+        }
+
+        $documents = Document::whereIn('id', $ids)->get();
+
+        $zipFilename = 'documents_' . time() . '.zip';
+        $zipPath = Storage::disk('public')->path($zipFilename);
+
+        $zip = new ZipArchive();
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            return response()->json([
+                'error' => 'Impossibile creare il file ZIP.',
+            ], 500);
+        }
+
+        foreach ($documents as $doc) {
+            $filePath = storage_path('app/' . $doc->path);
+
+            if (file_exists($filePath)) {
+                $zip->addFile($filePath, basename($filePath));
+            }
+        }
+
+        $zip->close();
+
+        $publicUrl = Storage::disk('public')->path($zipFilename);
+
+        return response()->json([
+            'url' => $publicUrl,
+            'filename' => $zipFilename,
+        ]);*/
